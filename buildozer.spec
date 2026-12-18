@@ -3,7 +3,7 @@
 # (str) Title of your application
 title = Calculadora
 
-# (str) Package name
+# (str) Package name 
 package.name = calculadora
 
 # (str) Package domain (needed for android/ios packaging)
