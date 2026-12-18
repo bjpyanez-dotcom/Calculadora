@@ -31,11 +31,12 @@ jobs:
           pip install --upgrade pip
           pip install --upgrade buildozer cython==0.29.36 virtualenv
 
-      - name: Preparar Android SDK y Build-Tools 34
+      - name: Preparar Android SDK y ruta tools
         run: |
           mkdir -p ~/.buildozer/android/platform
           cp -r /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
-          yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-34"
+          ln -s ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest ~/.buildozer/android/platform/android-sdk/tools
+          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-34"
 
       - name: Compilar APK
         run: yes | buildozer -v android debug
