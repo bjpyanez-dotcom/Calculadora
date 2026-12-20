@@ -42,7 +42,6 @@ class Calculadora(App):
     def build(self):
         self.title = "Calculadora Ejecutiva"
         Window.clearcolor = get_color_from_hex(COLORES["fondo"])
-        Window.size = (420, 740)
         Window.bind(on_key_down=self.on_teclado)
 
         self.expresion = ""
@@ -96,7 +95,7 @@ class Calculadora(App):
 
         distribucion = [
             ("C", "btn_borrar", "blanco", False),
-            ("⌫", "btn_borrar", "blanco", False),
+            ("DEL", "btn_borrar", "blanco", False),
             ("%", "btn_funcion", "texto_oscuro", True),
             ("/", "btn_operador", "blanco", False),
 
@@ -212,7 +211,7 @@ class Calculadora(App):
         if texto == "C":
             self.expresion = ""
             self.calculado_reciente = False
-        elif texto == "⌫":
+        elif texto == "DEL":
             self.expresion = self.expresion[:-1]
             self.calculado_reciente = False
         elif texto == "±":
@@ -302,7 +301,7 @@ class Calculadora(App):
         self.procesar_entrada(boton.text)
 
     def on_teclado(self, window, key, scancode, codepoint, modifiers):
-        teclas = {13: "=", 271: "=", 8: "⌫", 27: "C"}
+        teclas = {13: "=", 271: "=", 8: "DEL", 27: "C"}
         if key in teclas:
             self.procesar_entrada(teclas[key])
             return True
