@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      VIRTUALENV_PYTHON: /opt/hostedtoolcache/Python/3.10.22/x64/bin/python
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
